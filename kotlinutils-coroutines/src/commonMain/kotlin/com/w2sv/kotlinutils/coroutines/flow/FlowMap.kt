@@ -9,14 +9,6 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.runBlocking
-
-fun <K, V> Map<K, Flow<V>>.mapValuesToFirstBlocking(): Map<K, V> =
-    runBlocking {
-        mapValues {
-            it.value.first()
-        }
-    }
 
 fun <K, V> Map<K, StateFlow<V>>.mapValuesToCurrentValue(): Map<K, V> =
     mapValues { it.value.value }

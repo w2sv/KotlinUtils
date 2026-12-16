@@ -19,13 +19,6 @@ class MapKtTest {
     }
 
     @Test
-    fun map() {
-        val map = mapOf(1 to "one", 2 to "two")
-        val transformed = map.map { (key, value) -> key.toString() to value.length }
-        assertEquals(mapOf("1" to 3, "2" to 3), transformed)
-    }
-
-    @Test
     fun copy() {
         val original = mapOf("A" to 1, "B" to 2)
         val copied = original.copy { this["C"] = 3 }
@@ -70,5 +63,12 @@ class MapKtTest {
         val result = map.updateOrPut("k", transform = { it!! + 5 }, defaultValue = { 99 })
 
         assertEquals(mapOf("k" to 99), result)
+    }
+
+    @Test
+    fun `updateOrPut stores a null transformation result`() {
+        val map = mutableMapOf<String, Int?>("key" to 1)
+        map.updateOrPut("key", transform = { null }, defaultValue = { error("unexpected default") })
+        assertEquals(mapOf<String, Int?>("key" to null), map)
     }
 }
