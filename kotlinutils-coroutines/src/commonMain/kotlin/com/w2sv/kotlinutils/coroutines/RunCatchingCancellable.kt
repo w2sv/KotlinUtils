@@ -3,21 +3,14 @@ package com.w2sv.kotlinutils.coroutines
 import kotlin.coroutines.cancellation.CancellationException
 
 /**
- * Executes [block] and wraps its outcome in a [Result].
+ * Runs [block] and returns its value or a non-cancellation [Exception] in a [Result].
+ * Unlike [runCatching], other [Throwable] types propagate.
  *
- * Unlike [runCatching], this function preserves coroutine cancellation:
- * [CancellationException] is rethrown rather than captured as a failure.
+ * If [block] throws a [CancellationException], calls [onCancellation] and rethrows
+ * the original cancellation. A different exception thrown by that callback is
+ * added to the cancellation as a suppressed exception.
  *
- * When cancellation occurs, [onCancellation] is invoked before the exception
- * is rethrown. If the callback itself throws, its exception is suppressed
- * onto the original [CancellationException], preserving cancellation.
- *
- * Only [Exception] instances are captured as failures. Other [Throwable]
- * types, such as fatal JVM errors, propagate unchanged.
- *
- * @param onCancellation Optional callback invoked when [block] is cancelled.
- * @param block Suspending operation to execute.
- * @return A [Result] containing either the successful value or the exception.
+ * @see runOrHandle
  */
 suspend inline fun <T> runCatchingCancellable(onCancellation: (CancellationException) -> Unit = {}, block: suspend () -> T): Result<T> =
     try {

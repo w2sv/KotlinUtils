@@ -3,8 +3,8 @@
 package com.w2sv.kotlinutils
 
 /**
- * @return a thread unsafe, [Lazy]-wrapped object, using [LazyThreadSafetyMode.NONE].
- * This results in no thread lock being acquired when initializing the lazy wrapper, which improves performance.
+ * Creates a [Lazy] with [LazyThreadSafetyMode.NONE]. Use it when access is confined to a single thread
+ * or synchronized by the caller.
  */
 @Suppress("NOTHING_TO_INLINE")
 inline fun <T> threadUnsafeLazy(noinline initializer: () -> T): Lazy<T> =

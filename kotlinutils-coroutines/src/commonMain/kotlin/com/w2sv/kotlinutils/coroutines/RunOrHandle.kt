@@ -3,22 +3,15 @@ package com.w2sv.kotlinutils.coroutines
 import kotlin.coroutines.cancellation.CancellationException
 
 /**
- * Executes [block], invoking [onFailure] if it throws an [Exception].
+ * Runs [block] and passes ordinary [Exception]s it throws to [onFailure].
+ * Returns normally if [onFailure] returns normally. Failures from [onFailure]
+ * and other [Throwable] types propagate.
  *
- * Non-cancellation exceptions are handled without being rethrown, allowing
- * execution to continue normally after [onFailure] returns.
+ * If [block] throws a [CancellationException], calls [onCancellation] and rethrows
+ * the original cancellation. A different exception thrown by that callback is
+ * added to the cancellation as a suppressed exception.
  *
- * Coroutine cancellation is always propagated. When cancellation occurs,
- * [onCancellation] is invoked before rethrowing [kotlin.coroutines.cancellation.CancellationException].
- * If the callback itself throws, its exception is suppressed onto the
- * original cancellation exception.
- *
- * Other [Throwable] types, such as fatal JVM errors, propagate unchanged.
- * Exceptions thrown by [onFailure] are also propagated.
- *
- * @param onFailure Callback invoked when [block] fails with a non-cancellation exception.
- * @param onCancellation Optional callback invoked when [block] is canceled.
- * @param block Suspending operation to execute.
+ * @see runCatchingCancellable
  */
 suspend inline fun runOrHandle(
     onFailure: (Exception) -> Unit,

@@ -8,7 +8,11 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.launch
 
-/** The returned [Job] allows callers to control and observe the launched coroutine. */
+/**
+ * Launches a coroutine in [scope] to emit [value] using [MutableSharedFlow.emit].
+ * The emission may suspend according to the flow’s buffer settings. Cancel the returned [Job]
+ * to cancel a pending emission or join it to await completion of the emission coroutine.
+ */
 fun <T> MutableSharedFlow<T>.emit(
     value: T,
     scope: CoroutineScope,

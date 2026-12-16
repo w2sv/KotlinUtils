@@ -4,9 +4,14 @@ plugins {
 }
 
 dependencies {
+    implementation(plugin(libs.plugins.dokka))
     implementation(plugin(libs.plugins.kmp))
     implementation(plugin(libs.plugins.ktlint))
     implementation(plugin(libs.plugins.vanniktech.maven.publish))
+}
+
+ktlint {
+    version.set(libs.versions.ktlintEngine)
 }
 
 private fun plugin(dependency: Provider<PluginDependency>): Provider<String> =

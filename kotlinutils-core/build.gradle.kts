@@ -7,7 +7,6 @@ kotlin {
     iosSimulatorArm64()
 
     sourceSets {
-        commonMain.dependencies {}
         commonTest.dependencies { implementation(kotlin("test")) }
     }
 }

@@ -3,7 +3,8 @@
 package com.w2sv.kotlinutils
 
 /**
- * [reference](https://stackoverflow.com/a/67843987/12083276)
+ * Titlecases the first character if it is lowercase. Uses Unicode title casing and leaves the rest
+ * of the string unchanged. An empty string is returned unchanged.
  */
 fun String.capitalize(): String =
     replaceFirstChar {

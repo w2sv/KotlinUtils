@@ -2,6 +2,15 @@ plugins {
     id("w2sv.kmp-library")
 }
 
+dokka {
+    dokkaSourceSets.configureEach {
+        externalDocumentationLinks.register("kotlinx-coroutines") {
+            url("https://kotlinlang.org/api/kotlinx.coroutines/")
+            packageListUrl("https://kotlinlang.org/api/kotlinx.coroutines/package-list")
+        }
+    }
+}
+
 kotlin {
     iosArm64()
     iosSimulatorArm64()

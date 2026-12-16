@@ -1,7 +1,12 @@
 [versions]
 kotlin = "2.4.21"
 kotlinx-coroutines = "1.11.0"
-ktlint = "14.2.0"
+# @pin
+ktlint = "15.0.1"
+# @pin
+# @keep Used directly by the ktlint Gradle extension.
+ktlintEngine = "1.8.0"
+dokka = "2.3.1"
 versionCatalogUpdate = "1.1.2"
 
 [libraries]
@@ -9,6 +14,7 @@ kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-c
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlinx-coroutines" }
 
 [plugins]
+dokka = { id = "org.jetbrains.dokka", version.ref = "dokka" }
 kmp = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
 ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlint" }
 vanniktech-maven-publish = "com.vanniktech.maven.publish:0.37.0"

@@ -3,7 +3,18 @@ import nl.littlerobots.vcu.plugin.resolver.VersionSelectors
 plugins {
     alias(libs.plugins.kmp) apply false
     alias(libs.plugins.ktlint)
+    alias(libs.plugins.dokka)
     alias(libs.plugins.versionCatalogUpdate)
+}
+
+ktlint {
+    version.set(libs.versions.ktlintEngine)
+}
+
+dependencies {
+    dokka(project(":kotlinutils-core"))
+    dokka(project(":kotlinutils-coroutines"))
+    dokka(project(":kotlinutils-jvm"))
 }
 
 versionCatalogUpdate {

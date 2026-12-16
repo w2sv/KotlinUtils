@@ -25,28 +25,27 @@ fun <K, V> Map<K, V>.keysWhereToSet(predicate: (V) -> Boolean): Set<K> =
     keys.filterToSet { predicate(getValue(it)) }
 
 /**
- * @return a copy of this [Map] transformed through [transform].
+ * Applies [transform] to a mutable shallow copy and returns it as a [Map].
+ * The original entries are unchanged, and key and value references are shared.
  */
 inline fun <K, V> Map<K, V>.copy(transform: MutableMap<K, V>.() -> Unit): Map<K, V> =
     toMutableMap().apply(transform)
 
 /**
- * Updates the value corresponding to [key] by applying [transform] to it.
+ * Replaces the value for [key] in place with the result of [transform], passing existing null values through.
+ * Reads via [getValue], so maps created with [withDefault] can supply a value for an absent key.
  *
- * __NOTE:__ The current value corresponding to [key] will be retrieved through [getValue], meaning a [NoSuchElementException] will be thrown if [key]
- * is not present in the map.
- *
- * @returns The resulting [Map] for method chaining.
+ * @return This map as a [Map] for chaining.
+ * @throws NoSuchElementException if the key is absent and the map has no implicit default.
  */
 inline fun <K, V> MutableMap<K, V>.update(key: K, transform: (V) -> V): Map<K, V> =
     apply { this[key] = transform(getValue(key)) }
 
 /**
- * If [key] is present in the map and not `null`, updates the value corresponding to it by applying [transform].
- * For an absent key or an existing null value, calls [defaultValue] and stores its result.
- * A null result from [transform] is stored without calling [defaultValue].
+ * Updates this map in place. Calls [defaultValue] for an absent [key] or an existing null value.
+ * For a non-null current value, calls [transform] and stores its result, including null.
  *
- * @returns The resulting [Map] for method chaining.
+ * @return This map as a [Map] for chaining.
  */
 inline fun <K, V> MutableMap<K, V>.updateOrPut(
     key: K,

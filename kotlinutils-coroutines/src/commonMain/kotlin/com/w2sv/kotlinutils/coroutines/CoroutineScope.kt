@@ -32,7 +32,9 @@ fun CoroutineScope.launchDelayed(
     launchDelayed(timeMillis.milliseconds, context, start, block)
 
 /**
- * Launches the [block] coroutine after a delay of [delayFor].
+ * Launches a coroutine in this scope and suspends it for [delayFor] before invoking [block].
+ * The delay is cancellable. The returned [Job] can cancel the delay or running block, or be joined
+ * to await completion. [context] and [start] are passed to [launch].
  */
 fun CoroutineScope.launchDelayed(
     delayFor: Duration,

@@ -13,9 +13,8 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
 /**
- * The returned [Job] allows callers to control and observe the launched coroutine.
- *
- * A shorthand for calling [Flow.collect] with the passed [collector] on the passed [scope].
+ * Collects this flow in a coroutine launched in [scope] with [context] and [start].
+ * Cancel the returned [Job] to stop collection or join it to await completion.
  */
 fun <T> Flow<T>.collectOn(
     scope: CoroutineScope,
@@ -28,9 +27,9 @@ fun <T> Flow<T>.collectOn(
     }
 
 /**
- * The returned [Job] allows callers to control and observe the launched coroutine.
- *
- * A shorthand for calling [Flow.collectLatest] with the passed [action] on the passed [scope].
+ * Collects this flow in a coroutine launched in [scope] with [context] and [start].
+ * Each new emission cancels the previous [action] if it is still running. Cancel the returned
+ * [Job] to stop collection or join it to await completion.
  */
 fun <T> Flow<T>.collectLatestOn(
     scope: CoroutineScope,
