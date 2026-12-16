@@ -1,12 +1,12 @@
 [versions]
-kotlin = "2.4.21"
+dokka = "2.3.1"
+kotlin = "2.5.0"
 kotlinx-coroutines = "1.11.0"
 # @pin
 ktlint = "15.0.1"
 # @pin
 # @keep Used directly by the ktlint Gradle extension.
 ktlintEngine = "1.8.0"
-dokka = "2.3.1"
 versionCatalogUpdate = "1.1.2"
 
 [libraries]
